@@ -1,0 +1,30 @@
+name: Piton Demo Gate (Expected Block)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify-piton-catches-planted-attacks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run Piton Action (expected to block with exit-code=1)
+        id: piton
+        continue-on-error: true
+        uses: gaussian-labs/piton@main
+        with:
+          scan-only: "true"
+          sarif-file: piton-demo.sarif
+
+      - name: Assert Piton blocked the planted attacks and emitted SARIF
+        run: |
+          if [ "${{ steps.piton.outputs.exit-code }}" != "1" ]; then
+            echo "::error::Expected Piton to block planted attacks (exit-code=1), got '${{ steps.piton.outputs.exit-code }}'"
+            exit 1
+          fi
+          test -s piton-demo.sarif
+          echo "Verified: Piton blocked all planted supply-chain attacks and emitted piton-demo.sarif."
