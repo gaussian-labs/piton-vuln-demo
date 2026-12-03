@@ -15,7 +15,7 @@ jobs:
       - name: Run Piton Action (expected to block with exit-code=1)
         id: piton
         continue-on-error: true
-        uses: gaussian-labs/piton@main
+        uses: gaussian-labs/piton@v0.5.1
         with:
           scan-only: "true"
           sarif-file: piton-demo.sarif
